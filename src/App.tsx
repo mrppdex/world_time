@@ -180,17 +180,17 @@ export default function WorldClocks() {
   }, [utcMillis]);
 
   return (
-    <div className="min-h-screen w-full bg-neutral-950 text-neutral-100 p-6">
+    <div className="min-h-screen w-full bg-gray-900 text-gray-100 p-6 font-sans">
       <div className="max-w-6xl mx-auto">
         <header className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-6">
           <div>
             <h1 className="text-2xl sm:text-3xl font-semibold">World Time — Analog & Digital (Draggable)</h1>
-            <p className="text-neutral-400 text-sm">Drag the hour or minute hand on any clock. All clocks sync instantly.</p>
+            <p className="text-gray-400 text-sm">Drag the hour or minute hand on any clock. All clocks sync instantly.</p>
           </div>
           <div className="flex items-center gap-2">
             <button
               onClick={() => setRunning((r) => !r)}
-              className="px-3 py-2 rounded-2xl bg-neutral-800 hover:bg-neutral-700 transition shadow"
+              className="px-3 py-2 rounded-2xl bg-gray-800 hover:bg-gray-700 transition shadow"
               title={running ? "Pause ticking" : "Resume ticking"}
             >
               {running ? (
@@ -201,7 +201,7 @@ export default function WorldClocks() {
             </button>
             <button
               onClick={resetToNow}
-              className="px-3 py-2 rounded-2xl bg-neutral-800 hover:bg-neutral-700 transition shadow inline-flex items-center gap-2"
+              className="px-3 py-2 rounded-2xl bg-gray-800 hover:bg-gray-700 transition shadow inline-flex items-center gap-2"
               title="Set to current system time"
             >
               <RotateCcw size={16}/> Now
@@ -211,10 +211,10 @@ export default function WorldClocks() {
 
         <main className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {clocks.map(({ key, label, dt, hourAngle, minuteAngle, secondAngle }) => (
-            <div key={key} className="rounded-3xl bg-neutral-900/60 shadow p-4 flex flex-col items-center">
+            <div key={key} className="rounded-3xl bg-gray-800 shadow p-4 flex flex-col items-center">
               <div className="w-full flex items-center justify-between mb-3">
                 <div className="text-lg font-medium">{label}</div>
-                <div className="text-xs text-neutral-400">{key}</div>
+                <div className="text-xs text-gray-400">{key}</div>
               </div>
 
               {/* Analog clock */}
@@ -229,7 +229,7 @@ export default function WorldClocks() {
                 onPointerLeave={onPointerUp}
               >
                 {/* Outer face */}
-                <circle cx={CENTER.x} cy={CENTER.y} r={R - 2} fill="#0a0a0a" stroke="#2f2f2f" strokeWidth="2" />
+                <circle cx={CENTER.x} cy={CENTER.y} r={R - 2} fill="#1f2937" stroke="#4b5563" strokeWidth="2" />
 
                 {/* Minute ticks */}
                 {Array.from({ length: 60 }).map((_, i) => {
@@ -245,7 +245,7 @@ export default function WorldClocks() {
                       y1={p1.y}
                       x2={p2.x}
                       y2={p2.y}
-                      stroke={major ? "#d4d4d8" : "#525252"}
+                      stroke={major ? "#d1d5db" : "#6b7280"}
                       strokeWidth={major ? 2 : 1}
                       strokeLinecap="round"
                     />
@@ -294,7 +294,7 @@ export default function WorldClocks() {
                 <div className="text-xl font-semibold tabular-nums">
                   {dt.toFormat("ccc, dd LLL yyyy — HH:mm:ss")}
                 </div>
-                <div className="text-xs text-neutral-400">
+                <div className="text-xs text-gray-400">
                   UTC{dt.offset >= 0 ? "+" : ""}{(dt.offset / 60).toFixed(0)} ({dt.zoneName})
                 </div>
               </div>
@@ -302,7 +302,7 @@ export default function WorldClocks() {
           ))}
         </main>
 
-        <footer className="mt-8 text-center text-sm text-neutral-500">
+        <footer className="mt-8 text-center text-sm text-gray-500">
           Tip: Drag near the short hand to set hours; drag near the long hand to set minutes. Shift-click not required.
         </footer>
       </div>
