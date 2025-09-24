@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/world_time/static/css/main.74f2a57c.css",
+    "main.js": "/world_time/static/js/main.1b2e3a85.js",
+    "index.html": "/world_time/index.html",
+    "main.74f2a57c.css.map": "/world_time/static/css/main.74f2a57c.css.map",
+    "main.1b2e3a85.js.map": "/world_time/static/js/main.1b2e3a85.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.74f2a57c.css",
+    "static/js/main.1b2e3a85.js"
+  ]
+}
